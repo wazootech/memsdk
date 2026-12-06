@@ -46,7 +46,7 @@ The contract follows Supermemory API v5: every content operation is scoped to a
 any other URL values, then one options object.
 
 ```ts
-import type { MemsdkInterface } from "memsdk"
+import type { MemsdkInterface } from "@wazootech/memsdk"
 
 async function buildApp(client: MemsdkInterface) {
   // works against any backend that implements the contract
@@ -63,37 +63,28 @@ async function buildApp(client: MemsdkInterface) {
 
 ## Installation
 
-`memsdk` is distributed directly from GitHub. It is not currently published to the npm
-registry.
-
-Install with any npm-compatible package manager:
+memsdk is published on npm as `@wazootech/memsdk`:
 
 ```sh
-npm install github:wazootech/memsdk
-pnpm add github:wazootech/memsdk
-yarn add github:wazootech/memsdk
-bun add github:wazootech/memsdk
+npm install @wazootech/memsdk
+pnpm add @wazootech/memsdk
+yarn add @wazootech/memsdk
+bun add @wazootech/memsdk
+deno add npm:@wazootech/memsdk
 ```
 
-For reproducible installs, pin to a tag or commit:
-
-```sh
-npm install github:wazootech/memsdk#<tag-or-commit>
-```
-
-The package builds from source during installation via `prepare`, then exposes the
-compiled ESM entrypoint and TypeScript declarations from `dist`.
+The package ships the compiled ESM entrypoint and TypeScript declarations from `dist`.
 
 ### CDN (browser / no build step)
 
-[esm.sh](https://esm.sh) serves memsdk from GitHub as a browser ES module. Use the
+[esm.sh](https://esm.sh) serves memsdk from npm as a browser ES module. Use the
 `supermemoryCompatibility` runtime export to inspect the upstream SDK version. The SDK
 interface itself is available through `import type` in TypeScript.
 
 Use a direct import in a browser module script:
 
 ```js
-import { supermemoryCompatibility } from "https://esm.sh/gh/wazootech/memsdk"
+import { supermemoryCompatibility } from "https://esm.sh/@wazootech/memsdk"
 
 console.log(supermemoryCompatibility.sdkPackage)
 ```
@@ -104,12 +95,12 @@ An import map lets you use the package name in HTML:
 <script type="importmap">
   {
     "imports": {
-      "memsdk": "https://esm.sh/gh/wazootech/memsdk"
+      "@wazootech/memsdk": "https://esm.sh/@wazootech/memsdk"
     }
   }
 </script>
 <script type="module">
-  import { supermemoryCompatibility } from "memsdk"
+  import { supermemoryCompatibility } from "@wazootech/memsdk"
 
   console.log(supermemoryCompatibility.sdkPackage)
 </script>
@@ -124,10 +115,10 @@ the package is resolved, not to runtime-specific code:
 | Runtime       | Status                    | Resolution path                                            |
 | ------------- | ------------------------- | ---------------------------------------------------------- |
 | Node.js       | Supported                 | Any npm-compatible package manager (`npm`, `pnpm`, `yarn`) |
-| Bun           | Supported                 | `bun add github:wazootech/memsdk`                          |
+| Bun           | Supported                 | `bun add @wazootech/memsdk`                                |
 | Vite/browser  | Supported through bundler | Package dependency, then import normally from app code     |
 | Edge runtimes | Supported through bundler | Package dependency, bundled by the platform deployer       |
-| Deno          | Supported via URL         | Import from the esm.sh GitHub URL                          |
+| Deno          | Supported                 | `deno add npm:@wazootech/memsdk`                           |
 | Browser/CDN   | Supported via esm.sh      | Direct ES module import or HTML import map                 |
 
 ## It works

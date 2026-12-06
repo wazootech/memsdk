@@ -1,6 +1,6 @@
 {
-  "name": "memsdk",
-  "version": "0.0.0",
+  "name": "@wazootech/memsdk",
+  "version": "0.1.0",
   "description": "Drop-in TypeScript interface compatibility for Supermemory-shaped AI memory backends.",
   "type": "module",
   "license": "MIT",
@@ -23,6 +23,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "check:package": "bun scripts/check-package.ts",
     "drift:openapi": "bun scripts/check-openapi-drift.ts",
     "drift:sdk": "bun add -d --exact supermemory@latest && bun run typecheck",
     "format": "prettier --write .",
