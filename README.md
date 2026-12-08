@@ -6,6 +6,8 @@
   <em>A portable TypeScript SDK for AI memory with a Supermemory-compatible interface.</em>
   <br /><br />
   <a href="https://github.com/wazootech/memsdk"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
+  <a href="https://www.npmjs.com/package/@wazootech/memsdk"><img src="https://img.shields.io/npm/v/%40wazootech%2Fmemsdk" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@wazootech/memsdk"><img src="https://img.shields.io/npm/dm/%40wazootech%2Fmemsdk" alt="npm downloads" /></a>
   <a href="https://deepwiki.com/wazootech/memsdk"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
 </p>
 
