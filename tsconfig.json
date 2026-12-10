@@ -8,6 +8,10 @@
     "moduleResolution": "NodeNext",
     "noUncheckedIndexedAccess": true,
     "outDir": "dist",
+    "paths": {
+      "@": ["./src/index.ts"],
+      "@/*": ["./src/*"]
+    },
     "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,

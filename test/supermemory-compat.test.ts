@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test"
-import type { APIPromise, MemsdkInterface } from "../src/index.ts"
-import { supermemoryCompatibility } from "../src/index.ts"
+import type { APIPromise, MemsdkInterface } from "@"
+import { supermemoryCompatibility } from "@"
 import {
   AddRequestSchema,
   AddResponseSchema,
@@ -11,7 +11,7 @@ import {
   NamespaceSchema,
   ProfileRequestSchema,
   SearchRequestSchema,
-} from "../src/schemas/supermemory.ts"
+} from "@/schemas/supermemory.ts"
 
 function apiPromise<T>(value: T): APIPromise<T> {
   return Promise.resolve(value) as APIPromise<T>

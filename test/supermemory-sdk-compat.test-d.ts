@@ -46,7 +46,7 @@ import type {
   SupermemoryNamespacesInterface,
   SupermemoryProfilesInterface,
   Uploadable,
-} from "../src/index.ts"
+} from "@"
 
 // Drift guard: every request and response type must be mutually assignable with the
 // official SDK's, so a change on either side fails `bun run typecheck`.
