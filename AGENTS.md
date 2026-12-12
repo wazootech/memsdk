@@ -21,8 +21,9 @@ Family-wide rules live in the
 this repo's specifics:
 
 - Before pushing, run `bun run format:check`, `bun run lint`, `bun run typecheck`, and
-  `bun test`; CI runs the same checks. Lint uses `--max-warnings 0`.
-- `@typescript-eslint/no-explicit-any` is an error; use real types or `unknown`.
+  `bun test`; CI runs the same checks. Lint is Oxlint (`.oxlintrc.json`) with
+  `--deny-warnings`.
+- `typescript/no-explicit-any` is an error; use real types or `unknown`.
 - Workflow actions are pinned to full commit SHAs with a version comment; Bun is pinned
   through `packageManager`; installs are frozen (`bun install --frozen-lockfile`).
 - `secret-scan.yml` runs gitleaks on every pull request and push to `main`.
