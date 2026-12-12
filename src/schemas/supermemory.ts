@@ -9,6 +9,7 @@ export const NamespaceSchema = z
   .regex(/^[a-zA-Z0-9_:-]+$/)
 
 export const MetadataSchema = z.record(
+  z.string(),
   z.union([z.string(), z.number(), z.boolean(), z.array(z.string())]),
 )
 
@@ -61,20 +62,17 @@ type FilterExpressionInput =
   | z.input<typeof FilterPredicateSchema>
   | { operator: "and" | "or"; operands: Array<FilterExpressionInput> }
 
-export const FilterExpressionSchema: z.ZodType<
-  unknown,
-  z.ZodTypeDef,
-  FilterExpressionInput
-> = z.lazy(() =>
-  z.union([
-    FilterPredicateSchema,
-    z
-      .object({
-        operator: z.enum(["and", "or"]),
-        operands: z.array(FilterExpressionSchema).min(1).max(200),
-      })
-      .strict(),
-  ]),
+export const FilterExpressionSchema: z.ZodType<unknown, FilterExpressionInput> = z.lazy(
+  () =>
+    z.union([
+      FilterPredicateSchema,
+      z
+        .object({
+          operator: z.enum(["and", "or"]),
+          operands: z.array(FilterExpressionSchema).min(1).max(200),
+        })
+        .strict(),
+    ]),
 )
 
 const TaskTypeSchema = z.enum(["memory", "superrag"])
@@ -139,12 +137,12 @@ export const SearchResultSchema = z.object({
   id: z.string(),
   memory: z.string().optional(),
   chunk: z.string().optional(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   similarity: z.number(),
   isLatest: z.boolean(),
   isInference: z.boolean(),
   system: z.object({ updatedAt: z.string(), createdAt: z.string().optional() }),
-  included: z.record(z.unknown()).optional(),
+  included: z.record(z.string(), z.unknown()).optional(),
 })
 
 export const SearchResponseSchema = z.object({
@@ -174,7 +172,7 @@ export const ProfileResponseSchema = z.object({
   profile: z.object({
     static: z.array(ProfileMemorySchema),
     dynamic: z.array(ProfileMemorySchema),
-    buckets: z.record(z.array(ProfileMemorySchema)),
+    buckets: z.record(z.string(), z.array(ProfileMemorySchema)),
   }),
 })
 
@@ -212,7 +210,7 @@ export const PaginationSchema = z.object({
 export const MemoryRecordSchema = z.object({
   id: z.string(),
   memory: z.string(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   isStatic: z.boolean(),
   isInference: z.boolean(),
   isLatest: z.boolean(),
@@ -226,7 +224,7 @@ const ChunkRecordSchema = z.object({
   position: z.number(),
   content: z.string(),
   type: z.string(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   system: z.object({ createdAt: z.string() }),
 })
 
@@ -238,7 +236,7 @@ export const ListResponseSchema = z.object({
       type: z.string(),
       content: z.string().nullable().optional(),
       summary: z.string().nullable(),
-      metadata: z.record(z.unknown()),
+      metadata: z.record(z.string(), z.unknown()),
       url: z.string().nullable(),
       system: SystemTimestampsSchema.extend({
         status: z.string(),
@@ -258,7 +256,7 @@ export const DocumentGetResponseSchema = z.object({
   type: z.string(),
   summary: z.string().nullable(),
   content: z.string().nullable(),
-  metadata: z.record(z.unknown()),
+  metadata: z.record(z.string(), z.unknown()),
   system: SystemTimestampsSchema.extend({
     status: ProcessingStatusSchema,
     dreamingStatus: DreamingStatusSchema,
