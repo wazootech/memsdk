@@ -28,7 +28,7 @@
     "drift:sdk": "bun add -d --exact supermemory@latest && bun run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "oxlint --deny-warnings",
     "prepare": "npm run build",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.nodom.json && tsc -p tsconfig.test.json --noEmit"
@@ -37,13 +37,11 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
     "@types/bun": "^1.3.14",
     "@types/node": "^26.0.0",
-    "eslint": "^10.0.0",
+    "oxlint": "1.97.0",
     "prettier": "^3.9.5",
     "supermemory": "5.1.2",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.24.0"
+    "typescript": "^7.0.0"
   }
 }

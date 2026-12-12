@@ -3,6 +3,7 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "noEmit": true,
+    "types": ["bun", "node"],
     "rootDir": "."
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "test/**/*.d.ts", "scripts/**/*.ts"]
