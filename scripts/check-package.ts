@@ -83,7 +83,7 @@ try {
   }
   const tsc = join(repository, "node_modules/typescript/bin/tsc")
   const flags =
-    "--noEmit --strict --module nodenext --target es2022 --lib es2022,dom --skipLibCheck false"
+    "--ignoreConfig --noEmit --strict --module nodenext --target es2022 --lib es2022,dom --skipLibCheck false"
   run("node", [tsc, ...flags.split(" "), "types.ts"])
   console.log("tsc: types compile")
 } finally {
