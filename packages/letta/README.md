@@ -19,40 +19,30 @@ non-Supermemory backend (Letta) without introducing a translation-layer API for 
 
 ## Installation
 
-This package lives in `packages/letta` of
-[`wazootech/memsdk`](https://github.com/wazootech/memsdk). It is not published to npm
-yet; it will be published as `@wazootech/memsdk-letta`
-([memsdk#44](https://github.com/wazootech/memsdk/issues/44)). Until then, the commands
-below install the last standalone version from the former `memsdk-letta` repository,
-which is being retired.
-
-Install with any npm-compatible package manager:
+Published on npm as
+[`@wazootech/memsdk-letta`](https://www.npmjs.com/package/@wazootech/memsdk-letta). The
+source lives in `packages/letta` of
+[`wazootech/memsdk`](https://github.com/wazootech/memsdk).
 
 ```sh
-npm install github:wazootech/memsdk-letta
-pnpm add github:wazootech/memsdk-letta
-yarn add github:wazootech/memsdk-letta
-bun add github:wazootech/memsdk-letta
+npm install @wazootech/memsdk-letta
+pnpm add @wazootech/memsdk-letta
+yarn add @wazootech/memsdk-letta
+bun add @wazootech/memsdk-letta
 ```
 
-For reproducible installs, pin to a tag or commit:
-
-```sh
-npm install github:wazootech/memsdk-letta#<tag-or-commit>
-```
-
-The adapter depends on
-[`@wazootech/memsdk`](https://www.npmjs.com/package/@wazootech/memsdk) from npm. When
-installed from GitHub it builds from source via `prepare` and exposes a compiled ESM
-entrypoint and TypeScript declarations from `dist`.
+It depends on [`@wazootech/memsdk`](https://www.npmjs.com/package/@wazootech/memsdk) and
+ships a compiled ESM entrypoint and TypeScript declarations from `dist`. Before it was
+on npm, the adapter was installed from GitHub as `memsdk-letta`; that repository is now
+archived.
 
 ### CDN (browser / no build step)
 
 Import `LettaMemoryClient` in a browser module via [esm.sh](https://esm.sh). The CDN
-serves the adapter from GitHub and resolves the Letta SDK dependency.
+serves the npm package and resolves the Letta SDK dependency.
 
 ```js
-import { LettaMemoryClient } from "https://esm.sh/gh/wazootech/memsdk-letta"
+import { LettaMemoryClient } from "https://esm.sh/@wazootech/memsdk-letta"
 ```
 
 To use the package name in browser modules, add an import map:
@@ -61,12 +51,12 @@ To use the package name in browser modules, add an import map:
 <script type="importmap">
   {
     "imports": {
-      "memsdk-letta": "https://esm.sh/gh/wazootech/memsdk-letta"
+      "@wazootech/memsdk-letta": "https://esm.sh/@wazootech/memsdk-letta"
     }
   }
 </script>
 <script type="module">
-  import { LettaMemoryClient } from "memsdk-letta"
+  import { LettaMemoryClient } from "@wazootech/memsdk-letta"
 </script>
 ```
 
@@ -77,9 +67,9 @@ server must allow your app's origin via CORS.
 
 | Runtime            | Status               | Installation path                                                                                                                          |
 | ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Node.js            | Supported            | `npm install github:wazootech/memsdk-letta`                                                                                                |
-| pnpm/yarn projects | Supported            | `pnpm add github:wazootech/memsdk-letta` or `yarn add github:wazootech/memsdk-letta`                                                       |
-| Bun                | Supported            | `bun add github:wazootech/memsdk-letta`                                                                                                    |
+| Node.js            | Supported            | `npm install @wazootech/memsdk-letta`                                                                                                      |
+| pnpm/yarn projects | Supported            | `pnpm add @wazootech/memsdk-letta` or `yarn add @wazootech/memsdk-letta`                                                                   |
+| Bun                | Supported            | `bun add @wazootech/memsdk-letta`                                                                                                          |
 | Vite/browser apps  | Not first-class      | This adapter talks to a Letta server and depends on the Letta SDK; use server-side unless you have validated browser bundling for your app |
 | Deno               | Not first-class yet  | Use through npm/package-manager compatibility where available; direct URL imports are not documented yet                                   |
 | Browser/CDN        | Supported via esm.sh | Direct ES module import or import map (see [CDN](#cdn-browser--no-build-step))                                                             |
@@ -90,7 +80,7 @@ The adapter implements the Supermemory **API v5** contract from `memsdk`: every 
 scoped to a namespace passed as the first argument.
 
 ```typescript
-import { createSupermemory } from "memsdk-letta"
+import { createSupermemory } from "@wazootech/memsdk-letta"
 
 const memory = createSupermemory({
   baseUrl: "http://localhost:8283", // your Letta server URL
