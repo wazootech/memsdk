@@ -139,12 +139,12 @@ the package is resolved, not to runtime-specific code:
 ## Packages
 
 This repository is a Bun workspace. The core package stays at the root; the adapters
-live under `packages/` and depend on core through `workspace:*`.
+live under `packages/` and depend on core through `workspace:`.
 
 | Package                    | Path                                 | Status                                             |
 | -------------------------- | ------------------------------------ | -------------------------------------------------- |
 | `@wazootech/memsdk`        | [`/`](.)                             | Published on npm                                   |
-| `@wazootech/memsdk-letta`  | [`packages/letta`](packages/letta)   | Private, not published yet                         |
+| `@wazootech/memsdk-letta`  | [`packages/letta`](packages/letta)   | Published on npm                                   |
 | `@wazootech/memsdk-worlds` | [`packages/worlds`](packages/worlds) | Private stub, throws until its first mapping lands |
 
 Core stays contract-only: zod is its only runtime dependency, and adapter dependencies

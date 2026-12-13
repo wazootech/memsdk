@@ -4,14 +4,12 @@ name: Publish
 # already there. npm accepts this workflow file in this repository (trusted
 # publishing), so there is no token, and it records where the package was built.
 #
-# Only the core package at the repository root is published. Adapters under packages/
-# are private, so a push that changes nothing outside packages/ skips this workflow.
-# Keep this file's path: npm's trusted publisher for core names it.
+# Publishes core (the repository root) and the Letta adapter (packages/letta), each
+# only when its version is not on npm yet. packages/worlds is private.
+# Keep this file's path: npm's trusted publisher for both packages names it.
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "packages/**"
 
 permissions:
   contents: read
@@ -86,6 +84,73 @@ jobs:
             *) npm publish "$TARBALL" --access public ;;
           esac
           echo "published=true" >> "$GITHUB_OUTPUT"
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+          VERSION: ${{ steps.version.outputs.version }}
+
+  # The Letta adapter. `bun pm pack` turns its `workspace:^` dependency on core into a
+  # normal version range; `npm pack` would leave `workspace:^`, which npm can't install.
+  publish-letta:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/letta
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # The adapter typechecks against core's built types.
+      - run: bun run build
+        working-directory: .
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: Check whether this version is already on npm
+        id: version
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          url="https://registry.npmjs.org/$name/$version"
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "$url")
+          case "$status" in
+            200) echo "::notice::$name $version is already on npm; nothing to publish." ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm answered $status for $url"; exit 1 ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Pack
+        id: pack
+        run: |
+          bun pm pack --destination "$RUNNER_TEMP/letta" --quiet
+          tarball=$(ls "$RUNNER_TEMP"/letta/*.tgz)
+          if tar -xOzf "$tarball" package/package.json | grep -q '"workspace:'; then
+            echo "::error::the packed package.json still has a workspace: dependency"; exit 1
+          fi
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+      - name: Install the tarball in an empty project and import it
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir smoke && cd smoke
+          echo '{"type":"module","private":true}' > package.json
+          npm install --no-audit --no-fund "$TARBALL"
+          node -e 'import("@wazootech/memsdk-letta").then((m) => { if (typeof m.LettaMemoryClient !== "function") process.exit(1); })'
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+      - name: Publish package
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          case "$VERSION" in
+            *-*) npm publish "$TARBALL" --access public --tag next ;;
+            *) npm publish "$TARBALL" --access public ;;
+          esac
         env:
           TARBALL: ${{ steps.pack.outputs.tarball }}
           VERSION: ${{ steps.version.outputs.version }}
