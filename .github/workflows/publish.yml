@@ -3,9 +3,15 @@ name: Publish
 # A push to main publishes package.json's version to npm, unless that version is
 # already there. npm accepts this workflow file in this repository (trusted
 # publishing), so there is no token, and it records where the package was built.
+#
+# Only the core package at the repository root is published. Adapters under packages/
+# are private, so a push that changes nothing outside packages/ skips this workflow.
+# Keep this file's path: npm's trusted publisher for core names it.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "packages/**"
 
 permissions:
   contents: read
@@ -41,7 +47,7 @@ jobs:
       - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run test
       - run: bun run build
       # Pack once, so the file that is checked is the file that is published.
       - name: Pack

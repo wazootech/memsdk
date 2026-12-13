@@ -25,7 +25,12 @@ jobs:
       - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run test
+      # Adapters under packages/ typecheck against core's built types.
+      - run: bun run build
+      - run: bun run build:packages
+      - run: bun run typecheck:packages
+      - run: bun run test:packages
 
   drift:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
