@@ -1,27 +1,26 @@
 # Agent guidelines
 
-## What this repo is
+## What this package is
 
-This repository contains the MemSDK Letta integration package.
+This package (`packages/letta` in `wazootech/memsdk`) contains the MemSDK Letta
+integration package.
 
 ## How to work here
 
 - Keep integration boundaries clear between MemSDK behavior and Letta-specific adapter
   behavior.
-- Use `package.json` scripts for build, test, typecheck, and formatting.
-- Run `npm run typecheck` and `npm test` for code changes when practical.
+- Use this package's `package.json` scripts for build, test, and typecheck.
 - Document required environment variables or external service assumptions.
 
 ## Code health
 
 Family-wide rules live in the
 [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards);
-this repo's specifics:
+repository-wide specifics (Oxlint, Prettier, CI, secret scan, code-health) are in the
+[root `AGENTS.md`](../../AGENTS.md). This package's specifics:
 
-- CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run format:check`, `npm run lint`,
-  and `npm run typecheck`; installs are lockfile-frozen and `.node-version` pins Node.
-- Before pushing, run `npx prettier --check .`, `npm run lint` (Oxlint),
-  `npm run typecheck`, and `npm test`.
-- `no-explicit-any` is an Oxlint error. `secret-scan.yml` runs gitleaks, third-party
-  actions are pinned to commit SHAs, and `code-health.yml` only warns (file length,
-  TODOs without an issue link). `.github/CODEOWNERS` routes review.
+- From this directory, run `bun run typecheck`, `bun run build`, and `bun test`. From
+  the root, `bun run format:check` and `bun run lint` cover this package too.
+- Tests use `bun:test`. Core resolves to the workspace copy via `workspace:*`; run
+  `bun run build` at the root first when core's types change.
+- The package is `"private": true` until it gets its own npm trusted publisher.

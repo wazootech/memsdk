@@ -1,5 +1,0 @@
-node_modules
-dist
-coverage
-# Shared org workflow, kept byte-identical across repos.
-.github/workflows/code-health.yml

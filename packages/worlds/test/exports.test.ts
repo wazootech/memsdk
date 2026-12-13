@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { createSupermemory } from "@"
 
-describe("memsdk-worlds exports", () => {
+describe("@wazootech/memsdk-worlds exports", () => {
   it("exposes an explicit Worlds factory stub", () => {
     expect(() =>
       createSupermemory({ worldsClient: {}, defaultWorldId: "world_1" }),

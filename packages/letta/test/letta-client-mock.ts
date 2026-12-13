@@ -1,4 +1,4 @@
-import { beforeEach, vi } from "vitest"
+import { beforeEach, vi } from "bun:test"
 import { LettaMemoryClient } from "@"
 
 export const mockAgentCreate = vi.fn()

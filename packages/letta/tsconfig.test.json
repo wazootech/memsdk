@@ -6,7 +6,8 @@
     "declarationMap": false,
     "noEmit": true,
     "skipLibCheck": true,
-    "rootDir": "."
+    "rootDir": ".",
+    "types": ["bun", "node"]
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "test/**/*.d.ts"]
 }

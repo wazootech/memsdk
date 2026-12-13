@@ -5,8 +5,7 @@
   <br /><br />
   <em>A memsdk adapter that uses <a href="https://docs.letta.com/">Letta</a> as its memory backend.</em>
   <br /><br />
-  <a href="https://github.com/wazootech/memsdk-letta"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
-  <a href="https://deepwiki.com/wazootech/memsdk-letta"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
+  <a href="https://github.com/wazootech/memsdk/tree/main/packages/letta"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
 </p>
 
 # memsdk-letta
@@ -20,8 +19,12 @@ non-Supermemory backend (Letta) without introducing a translation-layer API for 
 
 ## Installation
 
-`memsdk-letta` is distributed directly from GitHub. It is not currently published to the
-npm registry.
+This package lives in `packages/letta` of
+[`wazootech/memsdk`](https://github.com/wazootech/memsdk). It is not published to npm
+yet; it will be published as `@wazootech/memsdk-letta`
+([memsdk#44](https://github.com/wazootech/memsdk/issues/44)). Until then, the commands
+below install the last standalone version from the former `memsdk-letta` repository,
+which is being retired.
 
 Install with any npm-compatible package manager:
 

@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { createSupermemory, LettaMemoryClient } from "@"
 
-describe("memsdk-letta exports", () => {
+describe("@wazootech/memsdk-letta exports", () => {
   it("exposes LettaMemoryClient class", () => {
     const client = new LettaMemoryClient({
       baseUrl: "http://localhost:8283",
