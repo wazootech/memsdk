@@ -5,6 +5,9 @@
   "type": "module",
   "license": "MIT",
   "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "packages/*"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wazootech/memsdk.git"
@@ -23,6 +26,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "build:packages": "bun run --filter './packages/*' build",
     "check:package": "bun scripts/check-package.ts",
     "drift:openapi": "bun scripts/check-openapi-drift.ts",
     "drift:sdk": "bun add -d --exact supermemory@latest && bun run typecheck",
@@ -30,8 +34,10 @@
     "format:check": "prettier --check .",
     "lint": "oxlint --deny-warnings",
     "prepare": "npm run build",
-    "test": "bun test",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.nodom.json && tsc -p tsconfig.test.json --noEmit"
+    "test": "bun test ./test",
+    "test:packages": "bun run --filter './packages/*' test",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.nodom.json && tsc -p tsconfig.test.json --noEmit",
+    "typecheck:packages": "bun run --filter './packages/*' typecheck"
   },
   "dependencies": {
     "zod": "^4.0.0"

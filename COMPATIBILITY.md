@@ -181,7 +181,8 @@ When either fails, whoever picks up the failure opens one PR that:
 
 The adapter targets the v5 contract (memsdk-letta#10) and passes all 11 memsdk-e2e
 scenarios against Letta Docker. Behavior specific to Letta's immutable passages
-(stable-id alias map, `forgetMatching` unsupported) is documented in that repo.
+(stable-id alias map, `forgetMatching` unsupported) is documented in
+[`packages/letta/README.md`](packages/letta/README.md).
 
 - SDK reference: `@letta-ai/letta-client@^1.12.1` (resolved: `1.12.1`)
 - Runtime: Letta Docker `letta/letta:latest` connected to Ollama (LLM + embedding

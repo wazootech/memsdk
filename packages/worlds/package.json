@@ -1,0 +1,36 @@
+{
+  "name": "@wazootech/memsdk-worlds",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Worlds-backed implementation of the memsdk Supermemory-compatible memory interface.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wazootech/memsdk.git",
+    "directory": "packages/worlds"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@wazootech/memsdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/node": "^26.0.0",
+    "typescript": "^7.0.0"
+  }
+}

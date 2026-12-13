@@ -133,9 +133,22 @@ the package is resolved, not to runtime-specific code:
   run identically against Supermemory local and Letta Docker. On the v5 contract, Letta
   passes 11/11; Supermemory local passes 11/11 with `supermemory-server` 0.0.9+, but its
   memory-extraction scenarios are vacuous (see `COMPATIBILITY.md`).
-- [**memsdk-letta**](https://github.com/wazootech/memsdk-letta): a Letta adapter that
-  implements `MemsdkInterface` via `@letta-ai/letta-client`, verified live against the
-  v5 contract.
+- [**memsdk-letta**](packages/letta): a Letta adapter that implements `MemsdkInterface`
+  via `@letta-ai/letta-client`, verified live against the v5 contract.
+
+## Packages
+
+This repository is a Bun workspace. The core package stays at the root; the adapters
+live under `packages/` and depend on core through `workspace:*`.
+
+| Package                    | Path                                 | Status                                             |
+| -------------------------- | ------------------------------------ | -------------------------------------------------- |
+| `@wazootech/memsdk`        | [`/`](.)                             | Published on npm                                   |
+| `@wazootech/memsdk-letta`  | [`packages/letta`](packages/letta)   | Private, not published yet                         |
+| `@wazootech/memsdk-worlds` | [`packages/worlds`](packages/worlds) | Private stub, throws until its first mapping lands |
+
+Core stays contract-only: zod is its only runtime dependency, and adapter dependencies
+such as `@letta-ai/letta-client` stay in the adapter's own `package.json`.
 
 ## Current scope
 
@@ -178,9 +191,13 @@ Run:
 
 ```sh
 bun install
-bun test
-bun run typecheck
+bun run format:check && bun run lint
+bun run typecheck && bun run test
+bun run build && bun run typecheck:packages && bun run test:packages
 ```
+
+`format:check` and `lint` cover the whole repository; `typecheck`, `test` and `build`
+cover core; the `:packages` scripts run the same step in each adapter.
 
 This repo's test suite checks two things:
 
