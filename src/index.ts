@@ -305,6 +305,8 @@ export interface DocumentGetResponse {
   content: string | null
   metadata: Record<string, unknown>
   system: SystemTimestamps & {
+    /** Recorded ingestion source, such as `"api"`; null when unavailable. */
+    source: string | null
     status: ProcessingStatus
     dreamingStatus: DreamingStatus
   }
@@ -616,6 +618,6 @@ export type SupermemoryInterface = MemsdkInterface
 export const supermemoryCompatibility = {
   openapiSource: "https://api.supermemory.ai/v5/openapi",
   openapiVersion: "3.1.0",
-  sdkPackage: "supermemory@5.1.2",
-  sdkGitHead: "42dc16b44b83f8f382c3836eaeda41eba7dcc025",
+  sdkPackage: "supermemory@5.1.3",
+  sdkGitHead: "51042612a963af2a6ee279a0900ff8099bb5d491",
 } as const

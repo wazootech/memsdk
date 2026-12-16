@@ -258,6 +258,7 @@ export const DocumentGetResponseSchema = z.object({
   content: z.string().nullable(),
   metadata: z.record(z.string(), z.unknown()),
   system: SystemTimestampsSchema.extend({
+    source: z.string().nullable(),
     status: ProcessingStatusSchema,
     dreamingStatus: DreamingStatusSchema,
   }),

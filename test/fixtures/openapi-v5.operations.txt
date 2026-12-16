@@ -15,11 +15,13 @@ GET /ns/{namespace}/document/{id}
 GET /ns/{namespace}/memories/{id}
 GET /ns/{namespace}/profile/buckets
 GET /organization
+GET /organization/connector-credentials
 PATCH /ns/{namespace}
 PATCH /ns/{namespace}/connectors/{id}
 PATCH /ns/{namespace}/document/file/{id}
 PATCH /ns/{namespace}/document/{id}
 PATCH /organization
+PATCH /organization/connector-credentials
 POST /feedback
 POST /ns/{namespace}/connectors
 POST /ns/{namespace}/connectors/{id}/sync
