@@ -344,6 +344,7 @@ class LettaDocumentsAdapter {
         metadata: {},
         system: {
           ...timestamps(passage),
+          source: null,
           status: "done" as const,
           dreamingStatus: "done" as const,
         },
