@@ -141,11 +141,11 @@ the package is resolved, not to runtime-specific code:
 This repository is a Bun workspace. The core package stays at the root; the adapters
 live under `packages/` and depend on core through `workspace:`.
 
-| Package                    | Path                                 | Status                                             |
-| -------------------------- | ------------------------------------ | -------------------------------------------------- |
-| `@wazootech/memsdk`        | [`/`](.)                             | Published on npm                                   |
-| `@wazootech/memsdk-letta`  | [`packages/letta`](packages/letta)   | Published on npm                                   |
-| `@wazootech/memsdk-worlds` | [`packages/worlds`](packages/worlds) | Private stub, throws until its first mapping lands |
+| Package                    | Path                                 | Status                                   |
+| -------------------------- | ------------------------------------ | ---------------------------------------- |
+| `@wazootech/memsdk`        | [`/`](.)                             | Published on npm                         |
+| `@wazootech/memsdk-letta`  | [`packages/letta`](packages/letta)   | Published on npm                         |
+| `@wazootech/memsdk-worlds` | [`packages/worlds`](packages/worlds) | Private adapter for add and batch writes |
 
 Core stays contract-only: zod is its only runtime dependency, and adapter dependencies
 such as `@letta-ai/letta-client` stay in the adapter's own `package.json`.

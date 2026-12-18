@@ -10,48 +10,44 @@
 
 # memsdk-worlds
 
-`memsdk-worlds` will implement the `memsdk` Supermemory-compatible memory interface
-using Worlds as the backend.
-
-The intent is direct shape compatibility: callers use the Supermemory-style `memsdk`
-contract, while Worlds provides RDF import, SPARQL traversal, hybrid search, provenance,
-and governed write policy internally.
-
-This package lives in `packages/worlds` of
-[`wazootech/memsdk`](https://github.com/wazootech/memsdk). It is private and not
-published; it will be published as `@wazootech/memsdk-worlds` once it works
-([memsdk#44](https://github.com/wazootech/memsdk/issues/44)).
-
-## Initial scope
-
-- Establish the adapter package boundary.
-- Depend on core `@wazootech/memsdk` through the workspace (`workspace:*`).
-- Define the Worlds factory options (exported factory name settled: `createSupermemory`;
-  options: `worldsClient`, `defaultWorldId`).
-
-The implementation intentionally throws until the first mapping PR lands.
+This private workspace adapter implements `add` and `documents.batchAdd`. Other methods
+reject until their mappings are implemented. The adapter requires an existing world and
+a Worlds data-plane client with write access.
 
 ## Usage
 
 ```typescript
+import { createClient } from "@wazootech/worlds-client"
 import { createSupermemory } from "@wazootech/memsdk-worlds"
 
-// worldsClient is a client for the Worlds data plane (see @wazootech/worlds-client).
-// The stub throws until the first mapping PR lands.
 const memory = createSupermemory({
-  worldsClient,
-  defaultWorldId: "user_123",
+  worldsClient: createClient({
+    baseUrl: "https://data.wazoo.dev",
+    auth: process.env.WORLDS_DATA_PLANE_TOKEN,
+  }),
+  defaultWorldId: process.env.WORLD_ID!,
 })
 
-// All SupermemoryInterface methods are available:
-// Supermemory API v5 contract: every call is scoped to a namespace.
-await memory.add("user_123", {
-  content: "Dhravya prefers ML over traditional programming.",
+await memory.add("user_123", { id: "one", content: "I like cycling." })
+await memory.documents.batchAdd("user_123", {
+  documents: [{ content: "I ride on Sundays." }, { content: "I prefer trails." }],
 })
-
-const profile = await memory.profile("user_123")
-
-const docs = await memory.list("user_123", "documents")
-
-const results = await memory.search("user_123", { query: "ML" })
 ```
+
+## Storage
+
+Each call sends one merge import followed by one reindex of the configured world. An
+empty batch sends no requests. TriG wraps the Turtle statements in the named graph
+`urn:memsdk:container:<namespace>`. Graphs group documents within a world. They do not
+enforce access control.
+
+The document subject is `urn:memsdk:doc:<id>`. IDs default to random UUIDs. The adapter
+percent-encodes namespace and ID components in IRIs and returns the original IDs in
+input order. Reusing an ID can add values to an existing subject. Use distinct IDs for
+distinct documents.
+
+Content, date and supporting context are string literals. Metadata and group are JSON
+literals. The adapter does not run Supermemory task or dreaming pipelines. A completed
+reindex returns `done`. A partial reindex returns `indexing` and requires further
+reindex calls through Worlds. Import and reindex failures reject the call, including
+vector sync errors. A failed reindex does not roll back imported data.
