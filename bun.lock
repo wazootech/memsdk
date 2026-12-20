@@ -34,6 +34,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@wazootech/memsdk": "workspace:*",
+        "@wazootech/worlds-client": "0.9.0",
       },
       "devDependencies": {
         "@types/bun": "^1.3.14",
@@ -132,6 +133,8 @@
     "@wazootech/memsdk-letta": ["@wazootech/memsdk-letta@workspace:packages/letta"],
 
     "@wazootech/memsdk-worlds": ["@wazootech/memsdk-worlds@workspace:packages/worlds"],
+
+    "@wazootech/worlds-client": ["@wazootech/worlds-client@0.9.0", "", {}, "sha512-MEXWeB0+/+v4qlaZas/dfKlIkw/Udo1qvG89QhhycPQ/vaz8tsASf7TnqfBQT5TjRElzT6ECZYtZq3AIQJPFDw=="],
 
     "bun-types": ["bun-types@1.3.14", "", { "dependencies": { "@types/node": "*" } }, "sha512-4N0ig0fEomHt5R0KCFWjovxow98rIoRwKolrYdCcknNwMekCXRnWEUvgu5soYV8QXtVsrUD8B95MBOZGPvr6KQ=="],
 
