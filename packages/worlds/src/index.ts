@@ -1,5 +1,6 @@
 import type { DocumentBatchAddParams, MemsdkInterface } from "@wazootech/memsdk"
-import { importWorld, reindexWorld, type Client } from "@wazootech/worlds-client"
+import { importWorld, sparqlWorld, type Client } from "@wazootech/worlds-client"
+import { findOutdatedValues, removeValues, type RunSparql } from "./outdated-values.js"
 import { serializeMemories } from "./serialize-memories.js"
 
 /** WorldsMemoryClientOptions selects the data-plane client and destination world. */
@@ -23,7 +24,7 @@ export function createSupermemory({
     signal?: AbortSignal,
   ) {
     if (!documents.length) return []
-    const { data, ids } = serializeMemories(namespace, documents)
+    const memories = serializeMemories(namespace, documents)
     const options = {
       client,
       path: { worldId },
@@ -31,16 +32,19 @@ export function createSupermemory({
       responseStyle: "fields" as const,
       ...(signal && { signal }),
     }
+    const sparql: RunSparql = async (query) =>
+      (await sparqlWorld({ ...options, body: { query } })).data
+
+    // Old values are removed last, so a failed write never loses a memory. Only
+    // values read before the import are removed, so two writers that replace the
+    // same document at once can't remove each other's new version.
+    const outdated = await findOutdatedValues(sparql, memories)
     await importWorld({
       ...options,
-      body: { data, contentType: "application/trig" },
+      body: { data: memories.data, contentType: "application/trig" },
     })
-    const { data: index } = await reindexWorld(options)
-    if (index.status === "completed_with_vector_errors") {
-      throw new Error("Worlds imported the documents but vector sync failed")
-    }
-    const status = index.status === "completed" ? "done" : "indexing"
-    return ids.map((id) => ({ id, status }) as const)
+    await removeValues(sparql, memories.graph, outdated)
+    return memories.ids.map((id) => ({ id, status: "done" }) as const)
   }
 
   return {
