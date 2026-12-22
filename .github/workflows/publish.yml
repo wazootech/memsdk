@@ -135,13 +135,12 @@ jobs:
             echo "::error::the packed package.json still has a workspace: dependency"; exit 1
           fi
           echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
-      - name: Install the tarball in an empty project and import it
-        working-directory: ${{ runner.temp }}
-        run: |
-          mkdir smoke && cd smoke
-          echo '{"type":"module","private":true}' > package.json
-          npm install --no-audit --no-fund "$TARBALL"
-          node -e 'import("@wazootech/memsdk-letta").then((m) => { if (typeof m.LettaMemoryClient !== "function") process.exit(1); })'
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: Install the tarball in an empty project and load it in Node.js, Bun and Deno
+        working-directory: .
+        run: bash scripts/check-letta-package.sh "$TARBALL"
         env:
           TARBALL: ${{ steps.pack.outputs.tarball }}
       - name: Publish package
