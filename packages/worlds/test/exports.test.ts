@@ -5,15 +5,26 @@ it("stores every field exactly in the namespace graph", async () => {
   const { memory, facts } = testWorld()
   const content = 'He said "hi".\n} <urn:example> \\ \\u0022 \u0001 日本 🦘'
   const metadata = { rating: 5, quote: '"\\' }
-  const document = { id: "x>y", content, metadata, date: "2026-12-20" }
+  const document = {
+    id: "x>y",
+    content,
+    metadata,
+    date: "2026-12-20",
+    supportingContext: "Said at lunch",
+    group: { room: "home" },
+  }
   for (let n = 0; n < 2; n++) {
     expect(await memory.add("user 1", document)).toEqual({ id: "x>y", status: "done" })
     expect(facts("user 1", "x>y")).toEqual([
-      `content=${content}`,
-      "date=2026-12-20",
-      `metadata=${JSON.stringify(metadata)}`,
+      "http://purl.org/dc/terms/date=2026-12-20",
+      `https://schema.org/text=${content}`,
+      'https://schema.wazoo.dev/group={"room":"home"}',
+      `https://schema.wazoo.dev/metadata=${JSON.stringify(metadata)}`,
+      "https://schema.wazoo.dev/supportingContext=Said at lunch",
     ])
   }
+  await memory.add("user 1", { id: "x>y", content: "short" })
+  expect(facts("user 1", "x>y")).toEqual(["https://schema.org/text=short"])
 })
 
 it("sends one import for new documents and never reindexes", async () => {
@@ -23,10 +34,10 @@ it("sends one import for new documents and never reindexes", async () => {
     documents: [{ content: "first" }, { content: "second" }],
   })
   expect(requests).toEqual(["import", "import"])
-  expect(facts("team", id)).toEqual(["content=alone"])
+  expect(facts("team", id)).toEqual(["https://schema.org/text=alone"])
   expect(result.results.map(({ id }) => facts("team", id))).toEqual([
-    ["content=first"],
-    ["content=second"],
+    ["https://schema.org/text=first"],
+    ["https://schema.org/text=second"],
   ])
   expect(result).toMatchObject({ count: 2, failed: 0 })
   expect(result.results.every(({ status }) => status === "done")).toBe(true)

@@ -1,4 +1,4 @@
-import { MEMORY_FIELDS, type SerializedMemories } from "./serialize-memories.js"
+import { MEMORY_PREDICATES, type SerializedMemories } from "./serialize-memories.js"
 
 /** RunSparql sends one SPARQL request to the world and returns its answer. */
 export type RunSparql = (query: string) => Promise<unknown>
@@ -27,7 +27,9 @@ export async function findOutdatedValues(
   { graph, values, reusable }: SerializedMemories,
 ): Promise<StoredValue[]> {
   const outdated: StoredValue[] = []
-  const predicates = MEMORY_FIELDS.map((field) => `<urn:memsdk:${field}>`).join(" ")
+  const predicates = Object.values(MEMORY_PREDICATES)
+    .map((iri) => `<${iri}>`)
+    .join(" ")
   for (const subjects of lists(reusable.map((subject) => `<${subject}>`))) {
     const answer = await sparql(
       `SELECT ?s ?p (SHA256(STR(?o)) AS ?hash) WHERE {

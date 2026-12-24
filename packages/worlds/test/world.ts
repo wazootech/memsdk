@@ -52,14 +52,14 @@ export function testWorld() {
     defaultWorldId: "w_test",
   })
 
-  /** facts lists a document's stored fields, sorted, as `field=text`. */
+  /** facts lists a document's stored facts, sorted, as `predicate=text`. */
   function facts(namespace: string, id: string) {
     const graph = `urn:memsdk:container:${encodeURIComponent(namespace)}`
     const subject = `urn:memsdk:doc:${encodeURIComponent(id)}`
     return store
       .getQuads(null, null, null, null)
       .filter((quad) => quad.graph.value === graph && quad.subject.value === subject)
-      .map((q) => `${q.predicate.value.replace("urn:memsdk:", "")}=${q.object.value}`)
+      .map((q) => `${q.predicate.value}=${q.object.value}`)
       .sort()
   }
   return { memory, requests, failing, before, facts, sdk }
