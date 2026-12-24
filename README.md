@@ -148,7 +148,8 @@ live under `packages/` and depend on core through `workspace:`.
 | `@wazootech/memsdk-worlds` | [`packages/worlds`](packages/worlds) | Private adapter for add and batch writes |
 
 Core stays contract-only: zod is its only runtime dependency, and adapter dependencies
-such as `@letta-ai/letta-client` stay in the adapter's own `package.json`.
+such as `@letta-ai/letta-client` stay in the adapter's own `package.json`. To write an
+adapter, follow [`ADAPTERS.md`](ADAPTERS.md).
 
 ## Current scope
 
