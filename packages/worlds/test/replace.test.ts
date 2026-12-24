@@ -1,6 +1,11 @@
 import { expect, it } from "bun:test"
 import { testWorld } from "./world.js"
 
+// Written out, so a changed predicate in the adapter fails these tests.
+const text = "https://schema.org/text"
+const date = "http://purl.org/dc/terms/date"
+const group = "https://schema.wazoo.dev/group"
+
 const paris = {
   id: "city",
   content: "Lives in Paris",
@@ -9,8 +14,8 @@ const paris = {
 }
 const rome = { id: "city", content: "Lives in Rome", date: "2025" }
 const stored = {
-  paris: ["content=Lives in Paris", "date=2025", 'group={"room":"home"}'],
-  rome: ["content=Lives in Rome", "date=2025"],
+  paris: [`${date}=2025`, `${text}=Lives in Paris`, `${group}={"room":"home"}`],
+  rome: [`${date}=2025`, `${text}=Lives in Rome`],
 }
 
 it("replaces changed fields, drops omitted ones and keeps equal ones", async () => {
@@ -22,6 +27,8 @@ it("replaces changed fields, drops omitted ones and keeps equal ones", async () 
   expect(facts("user-1", "city")).toEqual(stored.rome)
   const { results } = await sdk.search({ query: "Paris" })
   expect(results).toEqual([])
+  const found = await sdk.search({ query: "Rome" })
+  expect(found.results).toHaveLength(1)
 })
 
 it("leaves other namespaces, documents and foreign facts alone", async () => {
@@ -34,8 +41,9 @@ it("leaves other namespaces, documents and foreign facts alone", async () => {
   await sdk.sparql({ query: note })
   await memory.add("user-1", rome)
   expect(facts("user-1", "city")).toEqual([
-    ...stored.rome,
+    `${date}=2025`,
     "https://example.org/note=kept",
+    `${text}=Lives in Rome`,
   ])
   expect(facts("user-2", "city")).toEqual(stored.paris)
   expect(facts("user-1", "city2")).toEqual(stored.paris)
@@ -55,7 +63,7 @@ it("keeps the old version when a step fails, and a retry finishes", async () => 
   for (const [step, left] of [
     ["select", stored.paris],
     ["import", stored.paris],
-    ["delete", [...stored.paris, "content=Lives in Rome"].sort()],
+    ["delete", [...stored.paris, `${text}=Lives in Rome`].sort()],
   ] as const) {
     const { memory, failing, facts } = testWorld()
     await memory.add("user-1", paris)
@@ -74,9 +82,9 @@ it("does not remove the version that another writer adds meanwhile", async () =>
   const oslo = { id: "city", content: "Lives in Oslo" }
   before.set("import", () => memory.add("user-1", oslo))
   await memory.add("user-1", rome)
-  expect(facts("user-1", "city")).toContain("content=Lives in Oslo")
-  expect(facts("user-1", "city")).toContain("content=Lives in Rome")
-  expect(facts("user-1", "city")).not.toContain("content=Lives in Paris")
+  expect(facts("user-1", "city")).toContain(`${text}=Lives in Oslo`)
+  expect(facts("user-1", "city")).toContain(`${text}=Lives in Rome`)
+  expect(facts("user-1", "city")).not.toContain(`${text}=Lives in Paris`)
 })
 
 it("replaces long memories and large batches within the query limit", async () => {
@@ -93,6 +101,6 @@ it("replaces long memories and large batches within the query limit", async () =
   await memory.documents.batchAdd("user-1", { documents })
   expect(requests.filter((name) => name === "import")).toHaveLength(1)
   for (const { id, content } of documents) {
-    expect(facts("user-1", id)).toEqual([`content=${content}`])
+    expect(facts("user-1", id)).toEqual([`${text}=${content}`])
   }
 })

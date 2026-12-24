@@ -1,13 +1,17 @@
 import type { DocumentBatchAddParams } from "@wazootech/memsdk"
 
-/** MEMORY_FIELDS are the document fields stored as `urn:memsdk:<field>` facts. */
-export const MEMORY_FIELDS = [
-  "content",
-  "date",
-  "supportingContext",
-  "metadata",
-  "group",
-] as const
+/** MEMORY_PREDICATES maps each stored document field to its predicate IRI. */
+export const MEMORY_PREDICATES = {
+  content: "https://schema.org/text",
+  date: "http://purl.org/dc/terms/date",
+  supportingContext: "https://schema.wazoo.dev/supportingContext",
+  metadata: "https://schema.wazoo.dev/metadata",
+  group: "https://schema.wazoo.dev/group",
+} as const
+
+const MEMORY_FIELDS = Object.keys(
+  MEMORY_PREDICATES,
+) as (keyof typeof MEMORY_PREDICATES)[]
 
 /** SerializedMemories is one write: its TriG, and what later steps need from it. */
 export interface SerializedMemories {
@@ -53,7 +57,7 @@ function fieldValues(document: DocumentBatchAddParams["documents"][number]) {
     const value = document[field]
     if (value === undefined) continue
     const text = typeof value === "string" ? value : JSON.stringify(value)
-    fields.set(`urn:memsdk:${field}`, text)
+    fields.set(MEMORY_PREDICATES[field], text)
   }
   return fields
 }

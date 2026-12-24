@@ -55,6 +55,17 @@ the import, and removes the outdated values after it:
   next add keeps only its own.
 
 Content, date and supporting context are string literals. Metadata and group are JSON
-literals. The adapter does not run Supermemory task or dreaming pipelines. Writes return
-`done`, and a failed request rejects the call. A world without working embeddings stores
-the text for keyword search only, and the call still returns `done`.
+literals. The predicates come from the
+[shared Wazoo vocabulary](https://schema.wazoo.dev/):
+
+| Field               | Predicate                                    |
+| ------------------- | -------------------------------------------- |
+| `content`           | `https://schema.org/text`                    |
+| `date`              | `http://purl.org/dc/terms/date`              |
+| `supportingContext` | `https://schema.wazoo.dev/supportingContext` |
+| `metadata`          | `https://schema.wazoo.dev/metadata`          |
+| `group`             | `https://schema.wazoo.dev/group`             |
+
+The adapter does not run Supermemory task or dreaming pipelines. Writes return `done`,
+and a failed request rejects the call. A world without working embeddings stores the
+text for keyword search only, and the call still returns `done`.
