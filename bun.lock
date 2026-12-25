@@ -39,7 +39,7 @@
       "devDependencies": {
         "@types/bun": "^1.3.14",
         "@types/node": "^26.0.0",
-        "@wazootech/sparql-engine": "0.5.19",
+        "@wazootech/sparql-engine": "0.5.20",
         "@wazootech/worlds-sdk": "0.16.14",
         "typescript": "^7.0.0",
       },
@@ -172,7 +172,7 @@
 
     "@wazootech/memsdk-worlds": ["@wazootech/memsdk-worlds@workspace:packages/worlds"],
 
-    "@wazootech/sparql-engine": ["@wazootech/sparql-engine@0.5.19", "", { "dependencies": { "@rdfjs/types": "^2.0.1" } }, "sha512-qieGqgZguvxNCU2OtrRJpPJPBBhN7p2898wzay6VllaLhsMQwB2uAZ27sY99R0ZwKPDScsrIIzbmxKmJJSzm1g=="],
+    "@wazootech/sparql-engine": ["@wazootech/sparql-engine@0.5.20", "", { "dependencies": { "@rdfjs/types": "^2.0.1" } }, "sha512-4B10pSb/5ehQ2RAn/I4pPpQ4DhjOypf2kgqPBaJNDHJAPpPCQEnb2GdIqy0OxlTERtBjMZcyNafDi6PEdgryzQ=="],
 
     "@wazootech/worlds-client": ["@wazootech/worlds-client@0.9.0", "", {}, "sha512-MEXWeB0+/+v4qlaZas/dfKlIkw/Udo1qvG89QhhycPQ/vaz8tsASf7TnqfBQT5TjRElzT6ECZYtZq3AIQJPFDw=="],
 
