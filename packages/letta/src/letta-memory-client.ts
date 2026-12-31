@@ -114,7 +114,7 @@ export class LettaMemoryClient {
     this.letta = new Letta({ baseURL: options.baseUrl, apiKey: options.apiKey })
     this.cache = new AgentCache(this.letta, options.model)
     this.documents = new LettaDocumentsAdapter(this, this.cache, this.letta)
-    this.memories = new LettaMemoriesAdapter(this, this.cache, this.letta)
+    this.memories = new LettaMemoriesAdapter(this, this.cache)
   }
 
   add(
@@ -459,7 +459,6 @@ class LettaMemoriesAdapter {
   constructor(
     private readonly client: LettaMemoryClient,
     private readonly cache: AgentCache,
-    private readonly _letta: Letta,
   ) {}
 
   get(
