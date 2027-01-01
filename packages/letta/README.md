@@ -20,7 +20,7 @@ non-Supermemory backend (Letta) without introducing a translation-layer API for 
 ## Installation
 
 Published on npm as
-[`@wazootech/memsdk-letta`](https://www.npmjs.com/package/@wazootech/memsdk-letta). The
+[`@wazootech/memsdk-letta`](https://npmx.dev/package/@wazootech/memsdk-letta). The
 source lives in `packages/letta` of
 [`wazootech/memsdk`](https://github.com/wazootech/memsdk).
 
@@ -31,7 +31,7 @@ yarn add @wazootech/memsdk-letta
 bun add @wazootech/memsdk-letta
 ```
 
-It depends on [`@wazootech/memsdk`](https://www.npmjs.com/package/@wazootech/memsdk) and
+It depends on [`@wazootech/memsdk`](https://npmx.dev/package/@wazootech/memsdk) and
 ships a compiled ESM entrypoint and TypeScript declarations from `dist`. Before it was
 on npm, the adapter was installed from GitHub as `memsdk-letta`; that repository is now
 archived.
